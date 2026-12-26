@@ -10,6 +10,10 @@ There are three numeric types in Python:
 - complex (e.g. 5+6j, 4-3j)
 """
 
+import math
+
+import pytest
+
 
 def test_integer_numbers():
     """Integer type
@@ -51,6 +55,16 @@ def test_booleans():
     assert str(false_boolean) == "False"
 
 
+def test_boolean_operators_return_operands():
+    """The 'and' and 'or' operators return the last operand they evaluate."""
+
+    empty_name = ""
+    name = "Ada"
+    assert (empty_name or "Guest") == "Guest"
+    assert (name and len(name)) == 3
+    assert (empty_name and len(empty_name)) == ""
+
+
 def test_float_numbers():
     """Float type
 
@@ -79,6 +93,21 @@ def test_float_numbers():
     assert isinstance(-87.7e100, float)
 
 
+def test_float_limits():
+    """Converting extreme values to floats can overflow or underflow."""
+
+    assert float("1e1000") == math.inf
+    assert float("1e-1000") == 0.0
+
+
+def test_special_float_values():
+    """Use math.isnan() to recognize a NaN result."""
+
+    assert math.inf + 1 == math.inf
+    assert math.isnan(math.inf - math.inf)
+    assert math.isnan(math.nan + 1)
+
+
 def test_complex_numbers():
     """Complex Type"""
 
@@ -88,6 +117,24 @@ def test_complex_numbers():
     assert isinstance(complex_number_1, complex)
     assert isinstance(complex_number_2, complex)
     assert complex_number_1 * complex_number_2 == 27 + 8j
+
+
+def test_purely_real_and_imaginary_numbers():
+    """Multiplying two imaginary units gives a real number."""
+
+    real = complex(3, 0)
+    imaginary = complex(0, 1)
+    assert real * imaginary == 3j
+    assert imaginary * imaginary == -1
+
+
+def test_division_by_zero():
+    """Division by zero raises an exception even for floats."""
+
+    with pytest.raises(ZeroDivisionError):
+        _ = 1 / 0
+    with pytest.raises(ZeroDivisionError):
+        _ = 1.0 / 0.0
 
 
 def test_number_operators():
